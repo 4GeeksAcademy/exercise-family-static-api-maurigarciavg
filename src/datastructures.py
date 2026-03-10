@@ -1,10 +1,3 @@
-"""
-Update this file to implement the following already declared methods:
-- add_member: Should add a member to the self._members list
-- delete_member: Should delete a member from the self._members list
-- get_member: Should return a member from the self._members list
-"""
-
 class FamilyStructure:
     def __init__(self, last_name):
         self.last_name = last_name
@@ -33,7 +26,6 @@ class FamilyStructure:
             }
         ]
 
-  
     def _generate_id(self):
         generated_id = self._next_id
         self._next_id += 1
@@ -47,16 +39,16 @@ class FamilyStructure:
 
     def delete_member(self, id):
         for persona in self._members:
-                if id == persona["id"]:
-                    self._members.remove(persona)
-                    return True
-        pass
+            if id == persona["id"]:
+                self._members.remove(persona)
+                return True
+        return False  # Asegúrate de devolver False si no se encuentra
 
     def get_member(self, id):
         for persona in self._members:
             if id == persona["id"]:
                 return persona
-        pass
+        return None  # Asegúrate de devolver None si no se encuentra
 
     def get_all_members(self):
         return self._members
